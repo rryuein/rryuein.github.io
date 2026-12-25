@@ -6,11 +6,10 @@
   
   <script>document.documentElement.className += ' js';</script>
   <script>
+    window.md = (new Date().getMonth() + 1) * 100 + new Date().getDate();
     (function () {
       // 时间判断
       function activeTheme() {
-        var time = new Date();
-        var md = (time.getMonth() + 1) * 100 + time.getDate();
         var root = document.documentElement;
         var rules = [
           { cls: 'anniversary', start: 1120, end: 1120 },
@@ -143,170 +142,7 @@
 <meta name="generator" content="Hexo 7.2.0"><!-- hexo-inject:begin --><!-- hexo-inject:end --></head> 
 
 <body class="page-template page-template-user page-template-page-analytics page-template-userpage-analytics-php page page-id-1297 chinese-font serif isWebKit">
-  
-<!-- hexo-inject:begin --><!-- hexo-inject:end --><div id="starfield" aria-hidden="true">
-  <div class="sf-milky"></div>
-  <div class="sf-stars"></div>
-  <div class="sf-constellation">
-    <i class="sf-cstar" style="top:0;left:0"></i>
-    <i class="sf-cstar" style="top:20px;left:30px"></i>
-    <i class="sf-cstar" style="top:40px;left:10px"></i>
-    <i class="sf-cstar" style="top:60px;left:40px"></i>
-    <i class="sf-cline" style="top:2px;left:3px;width:30px;transform:rotate(35deg)"></i>
-    <i class="sf-cline" style="top:22px;left:32px;width:25px;transform:rotate(-40deg)"></i>
-    <i class="sf-cline" style="top:42px;left:13px;width:35px;transform:rotate(45deg)"></i>
-  </div>
-</div>
-<style>
-  .anniversary #starfield {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;                 /* 在内容下面 */
-    overflow: hidden;
-    pointer-events: none;        /* 不影响点击 */
-    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
-  }
-  .anniversary .sf-milky {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(ellipse 800px 200px at 50% 80%, rgba(255, 255, 255, .18) 0%, transparent 50%);
-    transform: rotate(-15deg);
-    opacity: .85;
-  }
-  .anniversary .sf-star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: #fff;
-    border-radius: 50%;
-    animation: sfTwinkle 3s infinite;
-    /* 基础光晕：模糊半径/透明度越大越亮 */
-    box-shadow: 0 0 4px rgba(255, 255, 255, .8);
-    will-change: opacity, transform;
-    /* 底亮度 + fill-mode both：动画延迟期间也保持 0% 的透明度，
-    否则默认 opacity:1，每颗星在动画启动的瞬间都会“闪一下”，
-    表现为进入页面头几秒星星乱跳 */
-    opacity: .55;
-    animation: sfTwinkle 3s infinite both;
-  }
-  .anniversary .sf-star.sf-medium {
-    width: 3px;
-    height: 3px;
-    animation-duration: 4s;
-    box-shadow: 0 0 7px rgba(255, 255, 255, .9); 
-  }
-  .anniversary .sf-star.sf-large  {
-    width: 4px;
-    height: 4px;
-    animation-duration: 5s;
-    box-shadow: 0 0 12px rgba(255, 255, 255, .95), 0 0 22px rgba(255, 255, 255, .45); 
-  }
-  @keyframes sfTwinkle {
-    0%, 100% { opacity: .3; transform: scale(1); }
-    50%      { opacity: 1;  transform: scale(1.2); }
-  }
-  .anniversary .sf-shoot {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: linear-gradient(45deg, #fff, transparent);
-    border-radius: 50%;
-    animation: sfShoot 3s linear forwards;
-  }
-  @keyframes sfShoot {
-    0%   { transform: translate(-100px, 100px); opacity: 1; }
-    100% { transform: translate(300px, -300px); opacity: 0; }
-  }
-  .anniversary .sf-constellation { position: absolute; top: 30%; left: 20%; }
-  .anniversary .sf-cstar {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #FFD700;
-    border-radius: 50%;
-    box-shadow: 0 0 8px rgba(255, 215, 0, .8);
-  }
-  .anniversary .sf-cline { position: absolute; height: 1px; background: rgba(255, 215, 0, .3); transform-origin: left center; }
-  @media (prefers-reduced-motion: reduce) {
-    .anniversary .sf-star, .anniversary .sf-shoot { animation: none; }
-  }
-  .anniversary body::after {
-    background-color: #0b0b0b00  !important;
-  }
-</style>
-<script>
-  var md = +document.documentElement.dataset.md;
-  // 兜底：head 脚本被 CSP / 拦截器挡掉时，自己算一次
-  if (!md) {
-    var d = new Date();
-    md = (d.getMonth() + 1) * 100 + d.getDate();
-  }
-  if (md==1120) {
-    (function () {
-      var host = document.getElementById('starfield')
-      if (!host) return
-      var layer = host.querySelector('.sf-stars')
-      var count = 200
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduced) count = Math.min(count, 80)
-
-      var stars = []
-      for (var i = 0; i < count; i++) {
-        var star = document.createElement('i')
-        star.className = 'sf-star'
-        var r = Math.random()
-        if (r > 0.8) star.classList.add('sf-large')
-        else if (r > 0.6) star.classList.add('sf-medium')
-        star.style.left = (Math.random() * 100) + '%'
-        star.style.top = (Math.random() * 100) + '%'
-        /* 用负延迟：每颗星一出现就处在动画周期的不同相位，
-          避免“全部从 0% 开始、头几秒集体闪一下” */
-        star.style.animationDelay = '-' + (Math.random() * 3).toFixed(2) + 's'
-        layer.appendChild(star)
-        stars.push(star)
-      }
-
-      /* 流星：每隔 2 秒有 30% 概率划过一颗 */
-      if (true && !reduced) {
-        setInterval(function () {
-          if (Math.random() <= 0.7) return
-          var s = document.createElement('i')
-          s.className = 'sf-shoot'
-          s.style.top = (Math.random() * 50) + '%'
-          s.style.left = (Math.random() * 30) + '%'
-          layer.appendChild(s)
-          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s) }, 3200)
-        }, 2000)
-      }
-
-      /* 鼠标视差：每 5 颗星星里取一颗轻微位移，rAF 节流 */
-      var raf = null
-      var mx = 0
-      var my = 0
-      document.addEventListener('mousemove', function (e) {
-        mx = e.clientX / window.innerWidth
-        my = e.clientY / window.innerHeight
-        if (raf) return
-        raf = requestAnimationFrame(function () {
-          raf = null
-          var dx = (mx - 0.5) * 20
-          var dy = (my - 0.5) * 20
-          for (var j = 0; j < stars.length; j += 5) {
-            if (stars[j]) stars[j].style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
-          }
-        })
-      })
-    })()
-  }
-</script>
-
-  <!-- Dynamic sliders -->
+  <!-- hexo-inject:begin --><!-- hexo-inject:end --><!-- Dynamic sliders -->
   <div class="scrollbar" id="bar">
   </div>
   <a href="#" class="cd-top faa-float animated"></a>
@@ -1169,7 +1005,7 @@
 
   <script>
   (function () {
-    var md = +document.documentElement.dataset.md;
+    var md = window.md;
     // 兜底：head 脚本被 CSP / 拦截器挡掉时，自己算一次
     if (!md) {
       var d = new Date();
@@ -1191,6 +1027,7 @@
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/cursor.js',          off: [[1120, 1120],[1202, 302]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/typed.min.js',           off: [[1120, 1120],[1201,1201]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/piao.js',            off: [[1120, 1120]] },
+      { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/stars.js',           on:  [[1120, 1120]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/snow.min.js',            on:  [[1202,  301]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/balloon.js',         on:  [[1201, 1201]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/fireworks.js',       on:  [[1201, 1201]] },
@@ -1257,7 +1094,7 @@
             <p style="font-family: 'Ubuntu', sans-serif;">
               <span style="color: #b9b9b9;padding-left: 20px;">
                 
-                <i class="fa fa-line-chart"  aria-hidden="true" style="color: #ff9999;display:inline-block"></i> 博客全站共: <span class="post-count" style="color:#ff9999;">14.8k</span>字</span>
+                <i class="fa fa-line-chart"  aria-hidden="true" style="color: #ff9999;display:inline-block"></i> 博客全站共: <span class="post-count" style="color:#ff9999;">10.9k</span>字</span>
                 
                 
                 <span style="padding-left: 20px;"><i class="fa fa-fire" aria-hidden="true" style="color: #ff9999;display:inline-block"></i><span>总访问量： <span id="busuanzi_value_site_pv" style="color:#ff9999;"><i class="fa fa-spinner"></i></span>次</span>
@@ -1315,7 +1152,7 @@
       
 
       // 先清空再画：换页（含前进/后退）会重跑本块，不清空会把词云叠两遍
-      $('#tag-wordcloud').empty().jQCloud([{"text":"Hexo","weight":2,"link":"Hexo"},{"text":"Github","weight":1,"link":"Github"},{"text":"博客","weight":1,"link":"博客"},{"text":"hexo","weight":1,"link":"hexo"},{"text":"sakura","weight":1,"link":"sakura"},{"text":"果糖","weight":1,"link":"果糖"},{"text":"记录","weight":1,"link":"记录"},{"text":"Lycoris","weight":1,"link":"Lycoris"}], {
+      $('#tag-wordcloud').empty().jQCloud([{"text":"Hexo","weight":1,"link":"Hexo"},{"text":"Lycoris","weight":1,"link":"Lycoris"},{"text":"hexo","weight":1,"link":"hexo"},{"text":"sakura","weight":1,"link":"sakura"},{"text":"果糖","weight":1,"link":"果糖"},{"text":"记录","weight":1,"link":"记录"}], {
           autoResize: true
       });
     </script>

@@ -6,11 +6,10 @@
   
   <script>document.documentElement.className += ' js';</script>
   <script>
+    window.md = (new Date().getMonth() + 1) * 100 + new Date().getDate();
     (function () {
       // 时间判断
       function activeTheme() {
-        var time = new Date();
-        var md = (time.getMonth() + 1) * 100 + time.getDate();
         var root = document.documentElement;
         var rules = [
           { cls: 'anniversary', start: 1120, end: 1120 },
@@ -35,7 +34,7 @@
     })();
   </script>
   
-  <title itemprop="name">果糖食用记录 | 若儿的笔记</title>
+  <title itemprop="name">hexo设置隐藏文章（雾） | 若儿的笔记</title>
   
     <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/custom/favicon.ico">
   
@@ -143,170 +142,7 @@
 <meta name="generator" content="Hexo 7.2.0"><!-- hexo-inject:begin --><!-- hexo-inject:end --></head> 
 
 <body class="page-template page-template-user page-template-page-analytics page-template-userpage-analytics-php page page-id-1297 chinese-font serif isWebKit">
-  
-<!-- hexo-inject:begin --><!-- hexo-inject:end --><div id="starfield" aria-hidden="true">
-  <div class="sf-milky"></div>
-  <div class="sf-stars"></div>
-  <div class="sf-constellation">
-    <i class="sf-cstar" style="top:0;left:0"></i>
-    <i class="sf-cstar" style="top:20px;left:30px"></i>
-    <i class="sf-cstar" style="top:40px;left:10px"></i>
-    <i class="sf-cstar" style="top:60px;left:40px"></i>
-    <i class="sf-cline" style="top:2px;left:3px;width:30px;transform:rotate(35deg)"></i>
-    <i class="sf-cline" style="top:22px;left:32px;width:25px;transform:rotate(-40deg)"></i>
-    <i class="sf-cline" style="top:42px;left:13px;width:35px;transform:rotate(45deg)"></i>
-  </div>
-</div>
-<style>
-  .anniversary #starfield {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;                 /* 在内容下面 */
-    overflow: hidden;
-    pointer-events: none;        /* 不影响点击 */
-    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
-  }
-  .anniversary .sf-milky {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(ellipse 800px 200px at 50% 80%, rgba(255, 255, 255, .18) 0%, transparent 50%);
-    transform: rotate(-15deg);
-    opacity: .85;
-  }
-  .anniversary .sf-star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: #fff;
-    border-radius: 50%;
-    animation: sfTwinkle 3s infinite;
-    /* 基础光晕：模糊半径/透明度越大越亮 */
-    box-shadow: 0 0 4px rgba(255, 255, 255, .8);
-    will-change: opacity, transform;
-    /* 底亮度 + fill-mode both：动画延迟期间也保持 0% 的透明度，
-    否则默认 opacity:1，每颗星在动画启动的瞬间都会“闪一下”，
-    表现为进入页面头几秒星星乱跳 */
-    opacity: .55;
-    animation: sfTwinkle 3s infinite both;
-  }
-  .anniversary .sf-star.sf-medium {
-    width: 3px;
-    height: 3px;
-    animation-duration: 4s;
-    box-shadow: 0 0 7px rgba(255, 255, 255, .9); 
-  }
-  .anniversary .sf-star.sf-large  {
-    width: 4px;
-    height: 4px;
-    animation-duration: 5s;
-    box-shadow: 0 0 12px rgba(255, 255, 255, .95), 0 0 22px rgba(255, 255, 255, .45); 
-  }
-  @keyframes sfTwinkle {
-    0%, 100% { opacity: .3; transform: scale(1); }
-    50%      { opacity: 1;  transform: scale(1.2); }
-  }
-  .anniversary .sf-shoot {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: linear-gradient(45deg, #fff, transparent);
-    border-radius: 50%;
-    animation: sfShoot 3s linear forwards;
-  }
-  @keyframes sfShoot {
-    0%   { transform: translate(-100px, 100px); opacity: 1; }
-    100% { transform: translate(300px, -300px); opacity: 0; }
-  }
-  .anniversary .sf-constellation { position: absolute; top: 30%; left: 20%; }
-  .anniversary .sf-cstar {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #FFD700;
-    border-radius: 50%;
-    box-shadow: 0 0 8px rgba(255, 215, 0, .8);
-  }
-  .anniversary .sf-cline { position: absolute; height: 1px; background: rgba(255, 215, 0, .3); transform-origin: left center; }
-  @media (prefers-reduced-motion: reduce) {
-    .anniversary .sf-star, .anniversary .sf-shoot { animation: none; }
-  }
-  .anniversary body::after {
-    background-color: #0b0b0b00  !important;
-  }
-</style>
-<script>
-  var md = +document.documentElement.dataset.md;
-  // 兜底：head 脚本被 CSP / 拦截器挡掉时，自己算一次
-  if (!md) {
-    var d = new Date();
-    md = (d.getMonth() + 1) * 100 + d.getDate();
-  }
-  if (md==1120) {
-    (function () {
-      var host = document.getElementById('starfield')
-      if (!host) return
-      var layer = host.querySelector('.sf-stars')
-      var count = 200
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduced) count = Math.min(count, 80)
-
-      var stars = []
-      for (var i = 0; i < count; i++) {
-        var star = document.createElement('i')
-        star.className = 'sf-star'
-        var r = Math.random()
-        if (r > 0.8) star.classList.add('sf-large')
-        else if (r > 0.6) star.classList.add('sf-medium')
-        star.style.left = (Math.random() * 100) + '%'
-        star.style.top = (Math.random() * 100) + '%'
-        /* 用负延迟：每颗星一出现就处在动画周期的不同相位，
-          避免“全部从 0% 开始、头几秒集体闪一下” */
-        star.style.animationDelay = '-' + (Math.random() * 3).toFixed(2) + 's'
-        layer.appendChild(star)
-        stars.push(star)
-      }
-
-      /* 流星：每隔 2 秒有 30% 概率划过一颗 */
-      if (true && !reduced) {
-        setInterval(function () {
-          if (Math.random() <= 0.7) return
-          var s = document.createElement('i')
-          s.className = 'sf-shoot'
-          s.style.top = (Math.random() * 50) + '%'
-          s.style.left = (Math.random() * 30) + '%'
-          layer.appendChild(s)
-          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s) }, 3200)
-        }, 2000)
-      }
-
-      /* 鼠标视差：每 5 颗星星里取一颗轻微位移，rAF 节流 */
-      var raf = null
-      var mx = 0
-      var my = 0
-      document.addEventListener('mousemove', function (e) {
-        mx = e.clientX / window.innerWidth
-        my = e.clientY / window.innerHeight
-        if (raf) return
-        raf = requestAnimationFrame(function () {
-          raf = null
-          var dx = (mx - 0.5) * 20
-          var dy = (my - 0.5) * 20
-          for (var j = 0; j < stars.length; j += 5) {
-            if (stars[j]) stars[j].style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
-          }
-        })
-      })
-    })()
-  }
-</script>
-
-  <!-- Dynamic sliders -->
+  <!-- hexo-inject:begin --><!-- hexo-inject:end --><!-- Dynamic sliders -->
   <div class="scrollbar" id="bar">
   </div>
   <a href="#" class="cd-top faa-float animated"></a>
@@ -512,12 +348,13 @@
 <div class="pattern-center-blank"></div>
 <div class="pattern-center single-center">
   
-    <div class="pattern-attachment-img lazyload" style="background-image: url(https://cdn.jsdelivr.net/gh/rryuein/cdn/img/page/lm.webp)"
-      src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/page/lm.webp">
-    </div>  
+  <!-- 有配图默认渲染第一张 -->
+  <div class="pattern-attachment-img lazyload" style="background-image: url(https://cdn.jsdelivr.net/gh/rryuein/cdn/img/page/page1.webp)"
+    src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/page/page1.webp">
+  </div>
   
   <header class="pattern-header single-header">
-    <h1 class="entry-title">果糖食用记录</h1>
+    <h1 class="entry-title">hexo设置隐藏文章（雾）</h1>
     <p class="entry-census">
       
       <span class="post-meta-item">
@@ -537,7 +374,7 @@
         <span class="post-meta-item-icon">
           <i class="fa fa-calendar"></i>
         </span>
-        <span class="post-meta-item-text"> 2022-10-3 </span>
+        <span class="post-meta-item-text"> 2022-5-30 </span>
       </span>
       <span class="bull">
         ·</span>
@@ -561,7 +398,7 @@
     <i class="fa fa-book"></i>
     <span class="post-meta-item-text">字数统计: </span>
     <!-- 安装插件npm install hexo-wordcount --save -->
-    <span class="post-count">0字</span>
+    <span class="post-count">422字</span>
   </span>
 </span>
 <span class="bull">
@@ -586,7 +423,34 @@
         <article id="post-1"
           class="post-1 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized">
           <div class="entry-content">
-            
+            <p>　　这是若儿突发奇想试出的方法，能够很好的把文章在列表里“隐藏”，虽然有亿点点费事，但至少有用，诶嘿！</p>
+<h1 id="网上的做法"><a href="#网上的做法" class="headerlink" title="网上的做法"></a>网上的做法</h1><p>　　首先还是先看看其他大佬的方法吧，挺简单的，只是部署的时候不太好看……</p>
+<h2 id="安装hexo-generator-index2"><a href="#安装hexo-generator-index2" class="headerlink" title="安装hexo-generator-index2"></a>安装hexo-generator-index2</h2><p>　　使用git bush 输入</p>
+<figure class="highlight yml"><table><tbody><tr><td class="code"><pre class="shiki everforest-light" style="background-color:#fdf6e3;color:#5c6a72"><span class="line"><span style="color:#8DA101">$ npm install hexo-generator-index2 --save</span></span>
+<span class="line"><span style="color:#8DA101">$ npm uninstall hexo-generator-index --save</span></span></pre></td></tr></tbody></table></figure>
+<h3 id="修改hexo配置文件"><a href="#修改hexo配置文件" class="headerlink" title="修改hexo配置文件"></a>修改hexo配置文件</h3><p>　　打开博客根目录（非主题目录）下的_config.yml，添加：</p>
+<figure class="highlight yml"><table><tbody><tr><td class="code"><pre class="shiki everforest-light" style="background-color:#fdf6e3;color:#5c6a72"><span class="line"><span style="color:#939F91;font-style:italic"># index2 generator是否包含官方的hexo-generator-index，默认true（包含）</span></span>
+<span class="line"><span style="color:#F57D26">index2_include_index</span><span style="color:#939F91">:</span><span style="color:#DF69BA"> true</span></span>
+<span class="line"><span style="color:#F57D26">index2_generator</span><span style="color:#939F91">:</span></span>
+<span class="line"><span style="color:#F57D26">per_page</span><span style="color:#939F91">:</span><span style="color:#DF69BA"> 8</span></span>
+<span class="line"><span style="color:#F57D26">order_by</span><span style="color:#939F91">:</span><span style="color:#8DA101"> -date</span><span style="color:#939F91;font-style:italic"> # 按发布时间排序</span></span>
+<span class="line"><span style="color:#F57D26">exclude</span><span style="color:#939F91">:</span></span>
+<span class="line"><span style="color:#35A77C">-</span><span style="color:#8DA101"> tag hide</span><span style="color:#939F91;font-style:italic"> # 不包含标签为hide的文章</span></span>
+<span class="line"><span style="color:#35A77C">-</span><span style="color:#8DA101"> category hide</span><span style="color:#939F91;font-style:italic"> # 不包含分类为hide的文章</span></span></pre></td></tr></tbody></table></figure>
+<p>原文链接：（<a target="_blank" rel="noopener" href="http://blog.fiftykg.com/hexo/hexo">http://blog.fiftykg.com/hexo/hexo</a> &quot;首页隐藏部分文章.html&quot;）</p>
+<hr>
+<h1 id="若儿的尝试"><a href="#若儿的尝试" class="headerlink" title="若儿的尝试"></a>若儿的尝试</h1><p>　　对于一般的hexo博客来说，文章都是post页面，而其他页面都是page，所以文章列表里只会放置在_post里的文章，相信看到这里大家都明白若儿要怎么做了。</p>
+<p>　　首先 hexo new page ‘name’，并在文章起头（index.md）处添加一个判断‘judgement’。由于渲染page时会走&#x2F;layout&#x2F;page.ejs（没有的话自己找找）：</p>
+<figure class="highlight yml"><table><tbody><tr><td class="code"><pre class="shiki everforest-light" style="background-color:#fdf6e3;color:#5c6a72"><span class="line"><span style="color:#F57D26">&#x3C;%- partial('_partial/_page', &#123;post</span><span style="color:#939F91">:</span><span style="color:#F57D26"> page, index</span><span style="color:#939F91">:</span><span style="color:#8DA101"> false&#125;) %></span></span></pre></td></tr></tbody></table></figure>
+<p>所以只需将其改为</p>
+<figure class="highlight yml"><table><tbody><tr><td class="code"><pre class="shiki everforest-light" style="background-color:#fdf6e3;color:#5c6a72"><span class="line"><span style="color:#8DA101">&#x3C;% if (page.judgement) &#123; %></span></span>
+<span class="line"><span style="color:#F57D26">    &#x3C;%- partial('_partial/_post', &#123;post</span><span style="color:#939F91">:</span><span style="color:#F57D26"> page, index</span><span style="color:#939F91">:</span><span style="color:#8DA101"> false&#125;) %></span></span>
+<span class="line"><span style="color:#8DA101">&#x3C;% &#125; else &#123; %></span></span>
+<span class="line"><span style="color:#F57D26">    &#x3C;%- partial('_partial/_page', &#123;post</span><span style="color:#939F91">:</span><span style="color:#F57D26"> page, index</span><span style="color:#939F91">:</span><span style="color:#8DA101"> false&#125;) %></span></span>
+<span class="line"><span style="color:#8DA101">&#x3C;% &#125; %></span></span></pre></td></tr></tbody></table></figure>
+<p>即可，可以发现当‘judgement’判断为true时，渲染走post，即文章模式，这样就创建了一个page的文章页面，文章列表是检测不到的，这就完成了“隐藏”。</p>
+<p>　　可以参考小站的阅览指南<img src="https://cdn.jsdelivr.net/gh/rryuein/cdn/emoji/蛆音娘/蛆音娘-卖萌.png" alt="蛆音娘-卖萌" style="zoom: 20%;box-shadow: 0px 0px 0px rgb(0 0 0 / 0%);margin-top: -36px;vertical-align: middle;">。</p>
+
           </div>
 
           <!-- .entry-content -->
@@ -611,15 +475,13 @@
             <div class="post-tags" style="color: #a39391">
               <span><i class="fa fa-tags"></i>
                 
-                <a href="/tags/%E6%9E%9C%E7%B3%96/" style="color: #716e77;">果糖<em>·</em></a>
-                
-                <a href="/tags/%E8%AE%B0%E5%BD%95/" style="color: #716e77;">记录<em>·</em></a>
+                <a href="/tags/Hexo/" style="color: #716e77;">Hexo<em>·</em></a>
                 
               </span>
               <span>
                 <i class="iconfont icon-file"></i>
                 
-                <a href="/categories/%E7%B3%96%E7%B3%96/" style="color: #716e77;">糖糖</a>
+                <a href="/categories/%E5%AD%A6%E4%B9%A0ing/" style="color: #716e77;">学习ing</a>
                 
               </span>
             </div>
@@ -637,17 +499,17 @@
           
           <div class="post-nepre half previous">
             
-              <a href="/2022/10/25/xu/" rel="prev">
+              <a href="/yourenpofangliao/" rel="prev">
                 <div class="background">
                   
-                      <img class="lazyload" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://www.dmoe.cc/random.php"
+                      <img class="lazyload" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://api.yppp.net/pc?1"
                       style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)"
-                      src="https://www.dmoe.cc/random.php">
+                      src="https://api.yppp.net/pc?1">
                   
                 </div>
                 <span class="label">Previous Post</span>
                 <div class="info">
-                  <h3>序</h3>
+                  <h3>有人破防了</h3>
                   <hr>
                 </div>
               </a>
@@ -657,17 +519,17 @@
             
             <div class="post-nepre half next">
               
-                <a href="/2022/09/30/sakurazhutijinyibuxiugai/" rel="next">
+                <a href="/helloworld/" rel="next">
                   <div class="background">
                     
-                        <img class="lazyload" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://www.dmoe.cc/random.php"
+                        <img class="lazyload" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://api.yppp.net/pc?2"
                         style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;"
-                        onerror="imgError(this,3)" src="https://www.dmoe.cc/random.php">
+                        onerror="imgError(this,3)" src="https://api.yppp.net/pc?2">
                     
                   </div>
                   <span class="label">Next Post</span>
                   <div class="info">
-                    <h3>sakura主题进一步修改</h3>
+                    <h3>Hello World</h3>
                     <hr>
                   </div>
                 </a>
@@ -1273,7 +1135,7 @@
 
   <script>
   (function () {
-    var md = +document.documentElement.dataset.md;
+    var md = window.md;
     // 兜底：head 脚本被 CSP / 拦截器挡掉时，自己算一次
     if (!md) {
       var d = new Date();
@@ -1295,6 +1157,7 @@
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/cursor.js',          off: [[1120, 1120],[1202, 302]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/typed.min.js',           off: [[1120, 1120],[1201,1201]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/piao.js',            off: [[1120, 1120]] },
+      { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/stars.js',           on:  [[1120, 1120]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/snow.min.js',            on:  [[1202,  301]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/balloon.js',         on:  [[1201, 1201]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/fireworks.js',       on:  [[1201, 1201]] },
@@ -1361,7 +1224,7 @@
             <p style="font-family: 'Ubuntu', sans-serif;">
               <span style="color: #b9b9b9;padding-left: 20px;">
                 
-                <i class="fa fa-line-chart"  aria-hidden="true" style="color: #ff9999;display:inline-block"></i> 博客全站共: <span class="post-count" style="color:#ff9999;">14.8k</span>字</span>
+                <i class="fa fa-line-chart"  aria-hidden="true" style="color: #ff9999;display:inline-block"></i> 博客全站共: <span class="post-count" style="color:#ff9999;">10.9k</span>字</span>
                 
                 
                 <span style="padding-left: 20px;"><i class="fa fa-fire" aria-hidden="true" style="color: #ff9999;display:inline-block"></i><span>总访问量： <span id="busuanzi_value_site_pv" style="color:#ff9999;"><i class="fa fa-spinner"></i></span>次</span>
@@ -1419,7 +1282,7 @@
       
 
       // 先清空再画：换页（含前进/后退）会重跑本块，不清空会把词云叠两遍
-      $('#tag-wordcloud').empty().jQCloud([{"text":"Hexo","weight":2,"link":"Hexo"},{"text":"Github","weight":1,"link":"Github"},{"text":"博客","weight":1,"link":"博客"},{"text":"hexo","weight":1,"link":"hexo"},{"text":"sakura","weight":1,"link":"sakura"},{"text":"果糖","weight":1,"link":"果糖"},{"text":"记录","weight":1,"link":"记录"},{"text":"Lycoris","weight":1,"link":"Lycoris"}], {
+      $('#tag-wordcloud').empty().jQCloud([{"text":"Hexo","weight":1,"link":"Hexo"},{"text":"Lycoris","weight":1,"link":"Lycoris"},{"text":"hexo","weight":1,"link":"hexo"},{"text":"sakura","weight":1,"link":"sakura"},{"text":"果糖","weight":1,"link":"果糖"},{"text":"记录","weight":1,"link":"记录"}], {
           autoResize: true
       });
     </script>

@@ -6,11 +6,10 @@
   
   <script>document.documentElement.className += ' js';</script>
   <script>
+    window.md = (new Date().getMonth() + 1) * 100 + new Date().getDate();
     (function () {
       // 时间判断
       function activeTheme() {
-        var time = new Date();
-        var md = (time.getMonth() + 1) * 100 + time.getDate();
         var root = document.documentElement;
         var rules = [
           { cls: 'anniversary', start: 1120, end: 1120 },
@@ -35,7 +34,7 @@
     })();
   </script>
   
-  <title itemprop="name">Tag: 博客 | 若儿的笔记</title>
+  <title itemprop="name">果糖食用记录 | 若儿的笔记</title>
   
     <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/custom/favicon.ico">
   
@@ -143,170 +142,7 @@
 <meta name="generator" content="Hexo 7.2.0"><!-- hexo-inject:begin --><!-- hexo-inject:end --></head> 
 
 <body class="page-template page-template-user page-template-page-analytics page-template-userpage-analytics-php page page-id-1297 chinese-font serif isWebKit">
-  
-<!-- hexo-inject:begin --><!-- hexo-inject:end --><div id="starfield" aria-hidden="true">
-  <div class="sf-milky"></div>
-  <div class="sf-stars"></div>
-  <div class="sf-constellation">
-    <i class="sf-cstar" style="top:0;left:0"></i>
-    <i class="sf-cstar" style="top:20px;left:30px"></i>
-    <i class="sf-cstar" style="top:40px;left:10px"></i>
-    <i class="sf-cstar" style="top:60px;left:40px"></i>
-    <i class="sf-cline" style="top:2px;left:3px;width:30px;transform:rotate(35deg)"></i>
-    <i class="sf-cline" style="top:22px;left:32px;width:25px;transform:rotate(-40deg)"></i>
-    <i class="sf-cline" style="top:42px;left:13px;width:35px;transform:rotate(45deg)"></i>
-  </div>
-</div>
-<style>
-  .anniversary #starfield {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;                 /* 在内容下面 */
-    overflow: hidden;
-    pointer-events: none;        /* 不影响点击 */
-    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
-  }
-  .anniversary .sf-milky {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(ellipse 800px 200px at 50% 80%, rgba(255, 255, 255, .18) 0%, transparent 50%);
-    transform: rotate(-15deg);
-    opacity: .85;
-  }
-  .anniversary .sf-star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: #fff;
-    border-radius: 50%;
-    animation: sfTwinkle 3s infinite;
-    /* 基础光晕：模糊半径/透明度越大越亮 */
-    box-shadow: 0 0 4px rgba(255, 255, 255, .8);
-    will-change: opacity, transform;
-    /* 底亮度 + fill-mode both：动画延迟期间也保持 0% 的透明度，
-    否则默认 opacity:1，每颗星在动画启动的瞬间都会“闪一下”，
-    表现为进入页面头几秒星星乱跳 */
-    opacity: .55;
-    animation: sfTwinkle 3s infinite both;
-  }
-  .anniversary .sf-star.sf-medium {
-    width: 3px;
-    height: 3px;
-    animation-duration: 4s;
-    box-shadow: 0 0 7px rgba(255, 255, 255, .9); 
-  }
-  .anniversary .sf-star.sf-large  {
-    width: 4px;
-    height: 4px;
-    animation-duration: 5s;
-    box-shadow: 0 0 12px rgba(255, 255, 255, .95), 0 0 22px rgba(255, 255, 255, .45); 
-  }
-  @keyframes sfTwinkle {
-    0%, 100% { opacity: .3; transform: scale(1); }
-    50%      { opacity: 1;  transform: scale(1.2); }
-  }
-  .anniversary .sf-shoot {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: linear-gradient(45deg, #fff, transparent);
-    border-radius: 50%;
-    animation: sfShoot 3s linear forwards;
-  }
-  @keyframes sfShoot {
-    0%   { transform: translate(-100px, 100px); opacity: 1; }
-    100% { transform: translate(300px, -300px); opacity: 0; }
-  }
-  .anniversary .sf-constellation { position: absolute; top: 30%; left: 20%; }
-  .anniversary .sf-cstar {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #FFD700;
-    border-radius: 50%;
-    box-shadow: 0 0 8px rgba(255, 215, 0, .8);
-  }
-  .anniversary .sf-cline { position: absolute; height: 1px; background: rgba(255, 215, 0, .3); transform-origin: left center; }
-  @media (prefers-reduced-motion: reduce) {
-    .anniversary .sf-star, .anniversary .sf-shoot { animation: none; }
-  }
-  .anniversary body::after {
-    background-color: #0b0b0b00  !important;
-  }
-</style>
-<script>
-  var md = +document.documentElement.dataset.md;
-  // 兜底：head 脚本被 CSP / 拦截器挡掉时，自己算一次
-  if (!md) {
-    var d = new Date();
-    md = (d.getMonth() + 1) * 100 + d.getDate();
-  }
-  if (md==1120) {
-    (function () {
-      var host = document.getElementById('starfield')
-      if (!host) return
-      var layer = host.querySelector('.sf-stars')
-      var count = 200
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduced) count = Math.min(count, 80)
-
-      var stars = []
-      for (var i = 0; i < count; i++) {
-        var star = document.createElement('i')
-        star.className = 'sf-star'
-        var r = Math.random()
-        if (r > 0.8) star.classList.add('sf-large')
-        else if (r > 0.6) star.classList.add('sf-medium')
-        star.style.left = (Math.random() * 100) + '%'
-        star.style.top = (Math.random() * 100) + '%'
-        /* 用负延迟：每颗星一出现就处在动画周期的不同相位，
-          避免“全部从 0% 开始、头几秒集体闪一下” */
-        star.style.animationDelay = '-' + (Math.random() * 3).toFixed(2) + 's'
-        layer.appendChild(star)
-        stars.push(star)
-      }
-
-      /* 流星：每隔 2 秒有 30% 概率划过一颗 */
-      if (true && !reduced) {
-        setInterval(function () {
-          if (Math.random() <= 0.7) return
-          var s = document.createElement('i')
-          s.className = 'sf-shoot'
-          s.style.top = (Math.random() * 50) + '%'
-          s.style.left = (Math.random() * 30) + '%'
-          layer.appendChild(s)
-          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s) }, 3200)
-        }, 2000)
-      }
-
-      /* 鼠标视差：每 5 颗星星里取一颗轻微位移，rAF 节流 */
-      var raf = null
-      var mx = 0
-      var my = 0
-      document.addEventListener('mousemove', function (e) {
-        mx = e.clientX / window.innerWidth
-        my = e.clientY / window.innerHeight
-        if (raf) return
-        raf = requestAnimationFrame(function () {
-          raf = null
-          var dx = (mx - 0.5) * 20
-          var dy = (my - 0.5) * 20
-          for (var j = 0; j < stars.length; j += 5) {
-            if (stars[j]) stars[j].style.transform = 'translate(' + dx + 'px,' + dy + 'px)'
-          }
-        })
-      })
-    })()
-  }
-</script>
-
-  <!-- Dynamic sliders -->
+  <!-- hexo-inject:begin --><!-- hexo-inject:end --><!-- Dynamic sliders -->
   <div class="scrollbar" id="bar">
   </div>
   <a href="#" class="cd-top faa-float animated"></a>
@@ -508,221 +344,257 @@
 
       
       
+<!-- 文章未填写基本信息时调用配置文件默认值 -->
 <div class="pattern-center-blank"></div>
-<div class="pattern-center ">
-  <div class="pattern-attachment-img">
-    <img data-src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/cover/4.webp" class="lazyload" onerror="imgError(this,3)" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
-  </div>
-  <header class="pattern-header ">
-    <h1 class="cat-title">博客</h1>
-    
-      <span class="cat-des">
-        <p>共 1 篇文章</p>
+<div class="pattern-center single-center">
+  
+    <div class="pattern-attachment-img lazyload" style="background-image: url(https://cdn.jsdelivr.net/gh/rryuein/cdn/img/page/lm.webp)"
+      src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/page/lm.webp">
+    </div>  
+  
+  <header class="pattern-header single-header">
+    <h1 class="entry-title">果糖食用记录</h1>
+    <p class="entry-census">
+      
+      <span class="post-meta-item">
+        <a href="https://rryuein.github.io/">
+          <img src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/custom/yuein.webp">
+        </a>
       </span>
-    
-    <span class="post-meta-item-icon">
-      <i class="iconfont icon-attention"></i>
-    </span>
-      <span class="post-meta-item-text">本页共<span id="busuanzi_value_page_pv"> </span>次阅读
-    </span>
+      
+      
+      <span class="post-meta-item">
+        <a href="https://rryuein.github.io/"> 如若yuein </a>
+      </span>
+      <span class="bull">
+        ·</span>
+      
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="fa fa-calendar"></i>
+        </span>
+        <span class="post-meta-item-text"> 2022-10-3 </span>
+      </span>
+      <span class="bull">
+        ·</span>
+      <!-- 浏览数显示 -->
+      <span class="post-meta-item" >
+        <span class="post-meta-item-icon">
+          <i class="iconfont icon-attention"></i>
+        </span>
+        <span class="post-meta-item-text">本文共<span id="busuanzi_value_page_pv"> </span>次阅读
+        </span>
+      </span>
+      <span class="bull">
+        ·</span>
+      <!-- 字数统计-->
+      <span class="post-meta-item" >
+
+        
+        <!-- 阅读时长统计 -->
+<span class="post-time">
+  <span class="post-meta-item-icon">
+    <i class="fa fa-book"></i>
+    <span class="post-meta-item-text">字数统计: </span>
+    <!-- 安装插件npm install hexo-wordcount --save -->
+    <span class="post-count">1.9k字</span>
+  </span>
+</span>
+<span class="bull">
+·</span>
+<span class="post-time">
+  <span class="post-meta-item-icon">
+    <i class="fa fa-coffee"></i>
+    <span class="post-meta-item-text">阅读时长≈</span>
+    <span class="post-count">6分钟</span>
+  </span>
+</span>
+        
+      </span>
+    </p>
   </header>
-  <!--其他页面的水波效果-->
-<section class="main-hero-waves-area waves-area">
-    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
-        <defs>
-            <path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path>
-        </defs>
-        <g class="parallax">
-            <use xlink:href="#gentle-wave" x="48" y="0"></use>
-            <use xlink:href="#gentle-wave" x="48" y="3"></use>
-            <use xlink:href="#gentle-wave" x="48" y="5"></use>
-            <use xlink:href="#gentle-wave" x="48" y="7"></use>
-        </g>
-    </svg>
-</section>
-<style>
-    .main-hero-waves-area{
-        width: 100%;
-        position: absolute;
-        left: 0;
-        z-index: 2;
-        bottom: -6px;
-    }
-    .waves-area .waves-svg{
-        width: 100%;
-        height: 5rem;
-    }
-    .waves-area .waves-svg .parallax{
-        filter: blur(0.02rem);
-    }
-    .waves-area .parallax > use:first-child{
-        -webkit-animation-delay: -2s;
-        animation-delay: -2s;
-        -webkit-animation-duration: 7s;
-        animation-duration: 7s;
-        fill: hsla(0, 0%, 100%, .48);
-    }
-    .waves-area .parallax > use:nth-child(2){
-        -webkit-animation-delay: -3s;
-        animation-delay: -3s;
-        -webkit-animation-duration: 10s;
-        animation-duration: 10s;
-        fill: hsla(0, 0%, 100%, .5);
-    }
-    .waves-area .parallax > use:nth-child(3){
-        -webkit-animation-delay: -4s;
-        animation-delay: -4s;
-        -webkit-animation-duration: 13s;
-        animation-duration: 13s;
-        fill: hsla(0, 0%, 100%, .3);
-    }
-    .waves-area .parallax > use:nth-child(4){
-        -webkit-animation-delay: -5s;
-        animation-delay: -5s;
-        -webkit-animation-duration: 20s;
-        animation-duration: 20s;
-        fill: #f9fafb9c;
-    }
-    .waves-area .parallax > use{
-        -webkit-animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
-        animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
-    }
-    @-webkit-keyframes move-forever {
-        0% {
-            transform: translate3d(-90px, 0, 0)
-    }
-
-        to {
-            transform: translate3d(85px, 0, 0)
-        }
-    }
-
-    @keyframes move-forever {
-        0% {
-            transform: translate3d(-90px, 0, 0)
-        }
-
-        to {
-            transform: translate3d(85px, 0, 0)
-        }
-    }
-</style>
 </div>
+
 <div class="allparts justify-content-center flex-row-reverse">
   <div id="content" class="site-content">
     <div id="primary" class="content-area">
       <main id="main" class="site-main" role="main">
-        
-  
-  
-    
-      
-<article class="post post-list" itemscope itemtype="http://schema.org/BlogPosting">
-  <div class="post-entry">
-    <div class="feature">
-      <a href="/2020/05/24/hexothemesakuraplus/">
-        <div class="overlay">
-          <i class="iconfont icon-text">
-          </i>
-          
-            <img class="lazyload" onerror="imgError(this,3)" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://cdn.jsdelivr.net/gh/cungudafa/cdn/img/startdash/sakura.md.png">
-          
-        </div>
-      </a>
-    </div>
-
-    <div class="p-time">
-      <i class="iconfont icon-time">
-      </i>
-      2020-5-24
-    </div>
-
-    <div class="post-meta">
-      <span>
-        
-          <i class="fa fa-thumb-tack"></i>
-          <font color=ff9999>置顶</font>
-        
-      </span>
-      <span><i class="fa fa-tags"></i>
-        
-          
-            <a href="/tags/Hexo/">Hexo<em>·</em></a>
-        
-          
-            <a href="/tags/Github/">Github<em>·</em></a>
-        
-          
-            <a href="/tags/%E5%8D%9A%E5%AE%A2/">博客</a>
-          
-      </span>
-      <p>
-      </p>
-      <span>
-        <i class="iconfont icon-file"></i>
-        
-          <a href="/categories/%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE/">软件安装与配置</a>
-        
-      </span>
-    </div>
-    
-    <h1 class="entry-title">
-      <a href="/2020/05/24/hexothemesakuraplus/">
-        hexo-theme-sakuraplus</a>
-    </h1>
-    <p>
-      
-      
-        　　大佬写的使用文档，直接搬运过来了，这个主题真的很好看，感兴趣的话就换上吧！
-一、 看一看瞧一瞧，再决定做不做
-示例站：cungudafa
-      
-      
-    </p>
-    <footer class="entry-footer">
-      <div class="post-more">
-        <a href="/2020/05/24/hexothemesakuraplus/">
-          <i class="iconfont icon-caidan">
-          </i>
-        </a>
-      </div>
-    </footer>
-
-  </div>
-  <hr>
-</article>    
-
-    
-  
-  
-    
-  
+        <article id="post-1"
+          class="post-1 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized">
+          <div class="entry-content">
+            <blockquote>
+<p>前排提醒，千万不要模仿，请使用正规药物进行hrt，下文内容是当时在不知道如何购买激素药物时的错误尝试，且精神状态异常，所记述的内容具有严重的主观性，仅作为历史记录，绝对不可以模仿！！！</p>
+</blockquote>
+<p>什么是果糖，就是说优思明这种的避孕药啦，既然补佳乐是糖，那么优思明这种没有实际作用，但又一定程度上带来心理安慰的药物就是果糖，是不是非常合理<img src="https://cdn.jsdelivr.net/gh/rryuein/cdn/emoji/缘结神/阴阳师缘结神-该结婚了.png" alt style="zoom: 20%;box-shadow: 0px 0px 0px rgb(0 0 0 / 0%);margin-top: -36px;vertical-align: middle;">。主要成分是曲螺酮3mg+炔雌醇0.03mg，全都和hrt建议使用的药物无关，除了对身体造成伤害外理应对女性化没什么帮助。总之只是历史记录，千万不要模仿！</p>
+<hr>
+<p><b>第一板</b></p>
+<p>两三天后就感觉手好像白了一些，但由于没有留以前的照片，所以可能是心理作用。</p>
+<p>心理作用好像真的比实际效果大一些，现在好像有了一些奇怪的小心思，比如…虽说也有…但不可能有这么明显吧，所以大概只是心里认为吃了糖糖应该更女孩子一些。</p>
+<p>一板快吃完胸部变敏感了，不过几乎没有变大（不如说变大了才更奇怪），应该只是发育了一些。</p>
+<p>其他的好像就没有特别多了，像是皮肤变滑滑了，不过感觉一些毛发生长地更快了，不清楚是什么原因，要是头发也能长这么快就好了。</p>
+<p>没有按照像其原本设计的那样每三周停一周，就原理来说这是模仿女性怀孕时的激素变化，空出的时间留给月经，但若儿觉得停一周的话会给雄激素缓和的时间，总感觉不太好，所以就连着吃了。</p>
+<p><b>第二板</b></p>
+<p>一周左右，好像乳房又发育了，乳晕下面有点硬块，也更敏感了，还有一点点凸起，但其实在不是什么重要的事情吧，要是其他地方的反馈也这么明显就好了。</p>
+<p>体力好像变差了，一直有在跑步的，但随着锻炼的时间增加，体力却逐渐不支了，之前都是能跑4圈的，现在3圈就快不行了…</p>
+<p>好像焦虑有点更严重了，虽然可能说这和吃糖应该没有关系，但毕竟是记录，还是记在这里了，希望能有所好转吧。</p>
+<p><b>第三板</b></p>
+<p>还是和之前一样有些焦虑，还有一点点抑郁，肯定不是若儿有病啦，应该是吃糖糖的后果吧，情绪波动也很大，有时候特别开心，有时候又特别难过，原因也都是一些小事，不把它们归结到糖糖上，若儿就找不到这种变化的原因了。不过应该不算什么大事，可能不需要过分在意吧… </p>
+<p>今天突然特意摸了摸下面，好耶，是直径一厘米左右的小球球，应该是小了很多吧，还要继续努力呀！</p>
+<p>好像已经不会变小了，甚至有时候还会变大，好想切掉啊，呜呜呜</p>
+<p>第三板吃完了，总体来说没有太大的变化，似乎是在这种地方达到了平衡，可是这样还远远不够啊，有没有什么办法呢。</p>
+<p>对了，若儿打算买逍遥丸，听说能缓解痛苦，焦虑什么的，等若儿消息吧。</p>
+<p><b>第四板</b></p>
+<p>第四板马上就要吃完了，同样没有感觉到更大的变化，至于逍遥丸，已经吃了十几天了，只不过这些日子是考试周，若儿情绪比较烦躁，所以就结果而言，其实是更严重了，很难说药效怎么样，暂时列为下下策了。</p>
+<p>对了，还有一件事，就是，那个...若儿那天试了试，才...才不是没忍住，就是说呐个两...两个月没试过了，所以就做了一次，但是...但是，出来的只是滑滑的透明液体，不是那些白色黏糊糊的东西了，所以还是很令人开心的吧，对吧！</p>
+<p><b>第五板</b></p>
+<p>好痛啊，那种从胸口发出，蔓延至四肢的痛楚，似乎要将胸口撕裂，难以忍受，便再也控制不住泪水了。这主要是若儿最近玩了一款游戏，是A year of springs，讲述了一个像若儿一样的女孩子的故事，小悠说得每一句话也都是若儿所想的，真的好好哭。只不过，当然啦，故事的结局是美好的，让人即高兴又难过，不说了，再让若儿哭一会儿吧。</p>
+<p><b>第六板</b></p>
+<p>若儿的温馨提示，在家的时候一定要把与此有关的东西都藏在一个绝对安全的地方，尤其是糖，为什么要这么说呢？那当然是因为若儿的被发现了呀。呜呜呜，不出所料的，她无法接受。原本若儿还是有那么一点点小期待的，现在的话也只能破灭了吧。不过若儿并没有把糖交出来，所以还是可以继续吃的，算是为数不多的好消息了吧。</p>
+<p><b>第七板</b></p>
+<p>没错，若儿终于离开那个伤心的地方了，幸亏当初多买了一些糖，毕竟在家的话，肯定没有办法买这些东西呢。说起来，最近几次好像都没有记录有关身体的情况，嘛，毕竟自我感觉没有什么变化，而且若儿说的也明明都是重要的东西，不可以不看！好吧，其实这次确实没有什么重要的事，那就说一说之前没有在意的事吧。比如说手上的青筋消了许多，记得以前应该是比较明显的，反正肯定不是若儿胖了，若儿一直有在控制饮食的说，或许可以之后把身体的数据记录一下。身上的毛毛也一直在长，总之确实看不到什么变化了，应该这样就平衡了吧。</p>
+<p><b>第八板</b></p>
+<p>没错，若儿终于买到糖了，所以现在的果糖也就可以不用再吃了，那么最后再记录一下吧。先是胸围，下79cm，上88cm，相对于吃糖之前肯定是长了的，虽然不多。顺便身高170cm，体重56kg。也测试了一下精液质量，一共大概2ml透明微黄无气味在手上很滑，也就是说基本没有了，不过长度似乎没有看出变化。呜～好羞耻。但除此之外也就没有什么令人欣慰的变化了。总得来说一共吃了五个月，毕竟主要成分是孕激素，所以取得这样的结果也并不意外，唯一不太合理的就是精液的消失了，但也有可能是因为几乎从来没有自慰过，只有测试的时候才这样做，所以没生产出来。至于之前所提到的思想变化，现在也是差不多的情况，但若儿觉得这实在是太主观了，所以就不算在影响里了，毕竟近几个月完全没有好事发生啊。那，若儿吃糖去啦。</p>
+<p style="text-align:right">2022年9月11日</p>
 
 
-        <div class="clearer">
-        </div>
+          </div>
+
+          <!-- .entry-content -->
+          <div class="single-reward">
+            <div class="reward-open">
+              <a href="https://rryuein.github.io//donate" rel="next">
+                <img data-src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/other/jieyong.webp" class="lazyload" onerror="imgError(this,3)" style="box-shadow: 0px 0px 0px rgb(0 0 0 / 0%);"></img>
+              </a>
+            </div>
+          </div>
+          <div style="text-align:center; width: 100%" class="social-share share-mobile" data-disabled="diandian, tencent">
+          </div>
+          <!-- 自定义署名方式 -->
+          <footer class="post-footer">
+            <div class="post-lincenses" style="color: #ff9966;">
+              欢迎转载，转载时请注明来源哦！
+              <br>
+              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="nofollow">
+              <i class="fa fa-creative-commons" aria-hidden="true"></i>知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>
+            </div>
+            
+            <div class="post-tags" style="color: #a39391">
+              <span><i class="fa fa-tags"></i>
+                
+                <a href="/tags/%E6%9E%9C%E7%B3%96/" style="color: #716e77;">果糖<em>·</em></a>
+                
+                <a href="/tags/%E8%AE%B0%E5%BD%95/" style="color: #716e77;">记录<em>·</em></a>
+                
+              </span>
+              <span>
+                <i class="iconfont icon-file"></i>
+                
+                <a href="/categories/%E7%B3%96%E7%B3%96/" style="color: #716e77;">糖糖</a>
+                
+              </span>
+            </div>
+            
+            <div class="post-share"  >
+              <div class="social-share sharehidden share-component"></div>
+              <i class="iconfont show-share icon-forward"></i>
+            </div>
+          </footer>
+
+        </article>
+        <!-- #post-## -->
+        <section class="post-squares nextprev">
+          
+          
+          <div class="post-nepre half previous">
+            
+              <a href="/xu/" rel="prev">
+                <div class="background">
+                  
+                      <img class="lazyload" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://api.yppp.net/pc?1"
+                      style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)"
+                      src="https://api.yppp.net/pc?1">
+                  
+                </div>
+                <span class="label">Previous Post</span>
+                <div class="info">
+                  <h3>序</h3>
+                  <hr>
+                </div>
+              </a>
+            </div>
+            
+            
+            
+            <div class="post-nepre half next">
+              
+                <a href="/sakurazhutijinyibuxiugai/" rel="next">
+                  <div class="background">
+                    
+                        <img class="lazyload" src="https://cdn.jsdelivr.net/gh/rryuein/cdn/img/loader/orange.progress-bar-stripe-loader.svg" data-src="https://api.yppp.net/pc?2"
+                        style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;"
+                        onerror="imgError(this,3)" src="https://api.yppp.net/pc?2">
+                    
+                  </div>
+                  <span class="label">Next Post</span>
+                  <div class="info">
+                    <h3>sakura主题进一步修改</h3>
+                    <hr>
+                  </div>
+                </a>
+              </div>
+              
+        </section>
+        <!-- 加密文章隐藏评论 -->
+        <section class="comment" >
+
+        <!-- 加密文章隐藏作者信息 -->
+        <!--评论配置-->
+        
+                    
+    <div id="waline"></div>
+    <script>
+        /* waline 按需加载：首次出现评论区才拉 waline.js（见 head.ejs 的 LazyLib） */
+        LazyLib.load('waline').then(function () {
+        if (!document.getElementById('waline')) return        // 加载期间已经翻页走了
+        Waline.init({
+            el: '#waline',
+            path: window.location.pathname,
+            enableQQ: true,
+            boolean: true,
+            visitor: 'false' === 'true',
+            avatar: 'monsterid',
+            pageSize: '10',
+            lang: 'zh-CN',
+            requiredMeta: ['nick','',''],
+            serverURL: 'https://comment-k83k.vercel.app',
+            emoji:['//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/tv','//unpkg.com/@waline/emojis@1.1.0/qq','//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/泠鸢yousa','//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/蛆音娘','//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/鹿乃','//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/洛天依','//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/缘结神','//cdn.jsdelivr.net/gh/rryuein/cdn/emoji/2233'],
+            locale: {
+                placeholder: '有没有想对若儿说的呢~',
+                nick: '昵称',
+                mail: '邮箱',
+                link: '网址',
+                admin:'若儿',
+                level0: 'lv2',
+                level1: 'lv3',
+                level2: 'lv4',
+                level3: 'lv5',
+                level4: 'lv6',
+                level5: 'lv6+',
+            }
+
+        });
+        document.getElementById('wl-nick').placeholder='有名字才好交朋友喵~'
+        document.getElementById('wl-mail').placeholder='不填的话会没有头像哦~'
+        }).catch(function (e) { console.error('[waline]', e) })
+    </script>
+
+
+        
+        </section>    
       </main>
-      
-    </div>
-    <div style="text-align:center; width: 100%" class="social-share share-mobile" data-disabled="diandian, tencent">
-    </div>
-    <footer class="post-footer">
-      <div class="post-lincenses" style="color: #ff9966;">
-        欢迎转载，转载时请注明来源哦！
-        <br>
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="nofollow">
-          <i class="fa fa-creative-commons" aria-hidden="true"></i>知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>
-      </div>
-      <div class="post-tags">
-      </div>
-      <div class="post-share">
-        <div class="social-share sharehidden share-component"></div>
-        <i class="iconfont show-share icon-forward"></i>
-      </div>
-    </footer>
-    <!-- .entry-footer -->
-    
-  </div>  
+      <!-- #main -->
+    </div><!-- #primary -->
+  </div>
   <div id="sidebar" class="side">
     <div class="sidebar-box">
         <!--添加作者信息-->
@@ -739,122 +611,48 @@
             <hr>
             <p><i class="iconfont icon-write"></i>
                 
-                    
-                        你好呀
-                    
+                    你好呀
                 
             </p>
         </section>
         <div id="he-plugin-simple"></div>
         <!--粘性侧边栏-->
         <div class="sidesticky">
-            <div class="ann">
-                <div class="card-widget card-announcement">
-                    <div class="item-headline">
-                        <i class="fa fa-ellipsis-v"></i>
-                        <span>公告</span>
+            
+                <div id="toc" class="toc-article" >
+                    <div class="fa fa-indent" style="margin-bottom: 5px;">
+                        <span class="toc-title"> 目录 </span>
                     </div>
-                    <div class="announcement_content"><p class="announcement">是个人小站喵，都是yuein的主观输出，不对内容的真实性负责，请谨慎阅读哦<br><br>站内大量使用外部素材，如有侵权请联系yuein删除<br><br><br>绝对不是笨蛋！</p>
+                    <div class="toc-container" data-snow="off">
+                        <ol class="toc"></ol>
                     </div>
                 </div>
-            </div>
             
+            <div class="sideimg">
                 <div class="sideimg">
                     <div id="topbar"></div>                
                     <div id="hamster"></div>
                     <div id="bottombar">
-                        <button id="music" onclick="addmusic()">音乐</button>
-                        <button id="mouse" onclick="addmouse()">小仓鼠</button>
-                    </div>                        
+                        <button id="music" onclick="addmusic()" >音乐</button>
+                        <button id="mouse" onclick="addmouse()" >小仓鼠</button>
+                    </div>
                     <div class="musicbar"></div>
                 </div>
-            
+            </div>
         </div>
     </div>
 </div>
 
 </div>
-<style>
-    .post-meta {
-      float: right;
-      padding-left: 0px;
-      padding-right: 20px;
-      max-width: 200px;
-      padding-top: 55px;
-      text-align: right;
-      margin: 0 0 0 0
-    }
-    .post-meta p{
-      min-height: 5px;
-    }
-    .post-list {
-      float: left;
-      width: 100%;
-      height: 160px;
-      position: relative;
-      margin: 20px 0 20px;
-      border-radius: 10px;
-      background-color: rgba(255, 255, 255, 0.484);
-      box-shadow: 0 1px 20px -6px rgba(0, 0, 0, .5);
-      transition: box-shadow .3s ease;
-    }
-    .post-list::after {
-      content: "";
-      border-radius: 10px;
-      position: absolute;
-      z-index: -1;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      box-shadow: -1px 6px 8px 4px rgb(0 0 0 / 81%);
-      opacity: 0;
-      -webkit-transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
-      transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
-    }
-    .post-list:hover::after {
-        opacity: 1;
-    } 
-    .p-time {
-      right: 20px;
-    }
-    .post-more {
-      padding-right: 20px;
-    }
-    .feature {
-      margin-left: 10px;
-      margin-top: 20px;
-    }
-    .post-list h1.entry-title{
-      margin: 15px 0 0 17%;
-      width: 50%;
-    }
-    .entry-footer {
-      margin: -10px 0 0 94%;
-      position: absolute;
-      bottom: -8px;
-    }
-    .post-list p {
-      margin: 0 0 0 19%;
-      max-width: 430px;
-      width: 60%;
-    }
-    .feature i {
-      background: #ffd3d36e;
-    }
-    .overlay {
-      height: 120px;
-      width: 120px;
-      overflow: hidden;
-      margin-left: -5px;
-    }
-    .feature img {
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-    }
-</style>
 
+<style>
+  .single-center .single-header h1.entry-title {
+    font-size: 40px;
+  }
+  .single-center .entry-census {
+    padding:18px 0px 0 16px;
+  }
+</style>
     </div>
     <!-- search -->    
     <div class="ins-search">
@@ -1345,7 +1143,7 @@
 
   <script>
   (function () {
-    var md = +document.documentElement.dataset.md;
+    var md = window.md;
     // 兜底：head 脚本被 CSP / 拦截器挡掉时，自己算一次
     if (!md) {
       var d = new Date();
@@ -1367,6 +1165,7 @@
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/cursor.js',          off: [[1120, 1120],[1202, 302]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/typed.min.js',           off: [[1120, 1120],[1201,1201]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/piao.js',            off: [[1120, 1120]] },
+      { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/stars.js',           on:  [[1120, 1120]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/snow.min.js',            on:  [[1202,  301]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/balloon.js',         on:  [[1201, 1201]] },
       { src: 'https://cdn.jsdelivr.net/gh/rryuein/cdn/js/fireworks.js',       on:  [[1201, 1201]] },
@@ -1433,7 +1232,7 @@
             <p style="font-family: 'Ubuntu', sans-serif;">
               <span style="color: #b9b9b9;padding-left: 20px;">
                 
-                <i class="fa fa-line-chart"  aria-hidden="true" style="color: #ff9999;display:inline-block"></i> 博客全站共: <span class="post-count" style="color:#ff9999;">14.8k</span>字</span>
+                <i class="fa fa-line-chart"  aria-hidden="true" style="color: #ff9999;display:inline-block"></i> 博客全站共: <span class="post-count" style="color:#ff9999;">10.9k</span>字</span>
                 
                 
                 <span style="padding-left: 20px;"><i class="fa fa-fire" aria-hidden="true" style="color: #ff9999;display:inline-block"></i><span>总访问量： <span id="busuanzi_value_site_pv" style="color:#ff9999;"><i class="fa fa-spinner"></i></span>次</span>
@@ -1491,7 +1290,7 @@
       
 
       // 先清空再画：换页（含前进/后退）会重跑本块，不清空会把词云叠两遍
-      $('#tag-wordcloud').empty().jQCloud([{"text":"Hexo","weight":2,"link":"Hexo"},{"text":"Github","weight":1,"link":"Github"},{"text":"博客","weight":1,"link":"博客"},{"text":"hexo","weight":1,"link":"hexo"},{"text":"sakura","weight":1,"link":"sakura"},{"text":"果糖","weight":1,"link":"果糖"},{"text":"记录","weight":1,"link":"记录"},{"text":"Lycoris","weight":1,"link":"Lycoris"}], {
+      $('#tag-wordcloud').empty().jQCloud([{"text":"Hexo","weight":1,"link":"Hexo"},{"text":"Lycoris","weight":1,"link":"Lycoris"},{"text":"hexo","weight":1,"link":"hexo"},{"text":"sakura","weight":1,"link":"sakura"},{"text":"果糖","weight":1,"link":"果糖"},{"text":"记录","weight":1,"link":"记录"}], {
           autoResize: true
       });
     </script>
